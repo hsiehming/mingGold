@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+logs/*.log
+logs/server.out
+*.local.json
+overview_test.json
+page_data.json
+screenshot_*.png
+crop_*.png
+.env
+doc_*.html

@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b10">
+  <meta name="description" content="明金 MingGold —— 黄金波动智能监测终端，实时行情、技术指标、资讯情绪与 AI 预测。">
+  <title>明金 MingGold · 黄金波动智能终端</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/style.css?v=1.10.0">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient-glow ambient-glow--gold"></span>
+    <span class="ambient-glow ambient-glow--blue"></span>
+    <span class="grid-overlay"></span>
+  </div>
+
+  <header class="topbar">
+    <div class="shell topbar__inner">
+      <a class="brand" href="/" aria-label="明金 MingGold 首页">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M8.5 15.2 15.6 8.5h8.8l7.1 6.7-4 16H12.5l-4-16Z" stroke="currentColor" stroke-width="1.4"></path>
+            <path d="m8.5 15.2 7.3 4.1 4.2-10.8 4.2 10.8 7.3-4.1M15.8 19.3 20 31l4.2-11.7M12.5 31.2l7.5-4.6 7.5 4.6" stroke="currentColor" stroke-width="1.1" opacity=".75"></path>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__cn">明金</span>
+          <span class="brand__en">MINGGOLD</span>
+        </span>
+      </a>
+
+      <nav class="topnav" aria-label="主导航">
+        <button type="button" class="topnav__link is-active" data-view="dashboard">行情</button><button type="button" class="topnav__link" data-view="news">情报</button><button type="button" class="topnav__link" data-view="trace">追溯</button><button type="button" class="topnav__link" data-view="simulation">模拟</button><button type="button" class="topnav__link" data-view="algorithm">算法</button><button type="button" class="topnav__link" data-view="ai">对话</button><button type="button" class="topnav__link" data-view="logs">日志</button></nav>
+
+      <div class="topbar__actions">
+        <div class="market-pill" id="marketPill">
+          <span class="market-pill__dot"></span>
+          <span id="marketLabel">连接行情中</span>
+        </div>
+        <div class="clock" aria-label="北京时间">
+          <span id="clockTime">--:--:--</span>
+          <small>北京时间</small>
+        </div>
+        <button class="refresh-btn" id="refreshBtn" type="button">
+          <svg class="refresh-btn__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20 11a8.1 8.1 0 0 0-15.5-2M4 5v4h4M4 13a8.1 8.1 0 0 0 15.5 2M20 19v-4h-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>刷新数据</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell page">
+    <section class="view is-active" data-view-panel="dashboard" id="view-dashboard"><section class="hero-grid" aria-label="行情与 AI 研判">
+      <article class="card price-card">
+        <div class="price-card__top">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow__pulse"></span>
+              上海黄金交易所 · AU9999
+            </div>
+            <div class="price-line">
+              <span class="price-line__currency">¥</span>
+              <span class="price-line__value" id="currentPrice">--</span>
+              <span class="price-line__unit">元 / 克</span>
+            </div>
+            <div class="price-change" id="priceChange">
+              <span class="price-change__arrow">—</span>
+              <span class="price-change__abs">--</span>
+              <span class="price-change__pct">--</span>
+            </div>
+          </div>
+          <div class="price-card__meta">
+            <span class="source-badge" id="quoteSource">等待数据</span>
+            <span class="quote-time">行情时间 <b id="quoteTime">--</b></span>
+          </div>
+        </div>
+
+        <div class="price-stats" id="priceStats">
+          <div class="stat">
+            <span class="stat__label">今开</span>
+            <span class="stat__value" id="statOpen">--</span>
+            <span class="stat__unit">CNY/g</span>
+          </div>
+          <div class="stat">
+            <span class="stat__label">最高</span>
+            <span class="stat__value" id="statHigh">--</span>
+            <span class="stat__unit">CNY/g</span>
+          </div>
+          <div class="stat">
+            <span class="stat__label">最低</span>
+            <span class="stat__value" id="statLow">--</span>
+            <span class="stat__unit">CNY/g</span>
+          </div>
+          <div class="stat">
+            <span class="stat__label">昨收</span>
+            <span class="stat__value" id="statPrev">--</span>
+            <span class="stat__unit">CNY/g</span>
+          </div>
+        </div>
+
+        <div class="price-ref">
+          <div class="ref-item">
+            <span class="ref-item__label">伦敦金现</span>
+            <b id="xauPrice">--</b>
+            <span class="ref-item__sub" id="xauChange">美元 / 盎司</span>
+          </div>
+          <div class="ref-item">
+            <span class="ref-item__label">USD / CNY</span>
+            <b id="usdCny">--</b>
+            <span class="ref-item__sub">在岸汇率</span>
+          </div>
+          <div class="ref-item">
+            <span class="ref-item__label">国际折算</span>
+            <b id="impliedCny">--</b>
+            <span class="ref-item__sub">元 / 克</span>
+          </div>
+          <div class="sync-note">
+            <span class="live-dot"></span>
+            自动采集 · 下次 <b id="nextSync">--:--</b>
+          </div>
+        </div>
+      </article>
+
+      <article class="card signal-card" id="ai-analysis">
+        <div class="card-head card-head--tight">
+          <div>
+            <div class="eyebrow">AI 综合研判</div>
+            <h2 class="card-title">信号仪表盘</h2>
+          </div>
+          <span class="model-chip" id="signalModelChip">QUANT v--</span>
+        </div>
+
+        <div class="signal-main">
+          <div class="signal-stance-wrap">
+            <div class="signal-stance" id="stance">--</div>
+            <div class="signal-caption">当前研判</div>
+          </div>
+          <div class="signal-score-wrap">
+            <div class="signal-score-label">综合评分</div>
+            <div class="signal-score">
+<span id="compositeScore">--</span><small>/ 100</small>
+</div>
+          </div>
+        </div>
+
+        <div class="meter" aria-label="综合评分，-100 到 100">
+          <div class="meter__track">
+            <span class="meter__zero"></span>
+            <span class="meter__marker" id="meterMarker"></span>
+          </div>
+          <div class="meter__labels">
+            <span>偏空</span><span>中性</span><span>偏多</span>
+          </div>
+        </div>
+
+        <p class="signal-summary" id="signalSummary">正在读取技术、消息与预测信号……</p>
+
+        <div class="signal-factors">
+          <div class="mini-factor">
+            <span>技术面</span>
+            <b id="techScore">--</b>
+          </div>
+          <div class="mini-factor">
+            <span>消息面</span>
+            <b id="newsScore">--</b>
+          </div>
+          <div class="mini-factor">
+            <span>预测路径</span>
+            <b id="forecastSignal">--</b>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <div class="main-column">
+        <article class="card chart-card">
+          <div class="card-head chart-head">
+            <div>
+              <div class="title-row">
+                <h2 class="card-title">黄金价格路径</h2>
+                <span class="tag">AU9999 · 日线</span>
+              </div>
+              <p class="card-subtitle">历史价格 · 均线系统 · MACD · AI 15 日预测路径</p>
+            </div>
+            <div class="chart-head__right">
+              <div class="segmented segmented--mode" id="modeTabs" role="group" aria-label="图表类型">
+                <button type="button" data-mode="candle">K 线</button>
+                <button class="is-active" type="button" data-mode="line">曲线</button>
+              </div>
+              <div class="segmented" id="rangeTabs" role="group" aria-label="时间范围">
+                <button type="button" data-range="1M">1月</button>
+                <button class="is-active" type="button" data-range="3M">3月</button>
+                <button type="button" data-range="6M">6月</button>
+                <button type="button" data-range="1Y">1年</button>
+                <button type="button" data-range="3Y">3年</button>
+                <button type="button" data-range="ALL">全部</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-toolbar">
+            <div class="legend" aria-label="图例">
+              <span class="legend__item"><i class="legend__swatch legend__swatch--up"></i>上涨</span>
+              <span class="legend__item"><i class="legend__swatch legend__swatch--down"></i>下跌</span>
+              <span class="legend__item"><i class="legend__line legend__line--ma5"></i>MA5</span>
+              <span class="legend__item"><i class="legend__line legend__line--ma20"></i>MA20</span>
+              <span class="legend__item"><i class="legend__line legend__line--ma50"></i>MA50</span>
+              <span class="legend__item legend__item--forecast"><i class="legend__line legend__line--forecast"></i>AI 预测</span>
+              <span class="legend__item"><i class="legend__swatch legend__swatch--band"></i>80% 区间</span>
+            </div>
+            <div class="overlay-toggles" role="group" aria-label="叠加指标">
+              <button class="chip-toggle is-active" type="button" data-overlay="ma">均线</button>
+              <button class="chip-toggle is-active" type="button" data-overlay="boll">布林带</button>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <div id="mainChart" class="main-chart" role="img" aria-label="黄金历史价格与未来预测图"></div>
+            <div class="chart-loading" id="chartLoading">
+              <span class="loader"></span>
+              <p>正在回填黄金历史行情…</p>
+            </div>
+            <div class="chart-empty" id="chartEmpty" hidden>
+              <p>暂无行情数据</p>
+              <span>后台正在抓取数据，请稍后重试。</span>
+            </div>
+          </div>
+
+          <div class="indicator-strip">
+            <div class="indicator">
+              <span>MA5</span>
+              <b id="indMa5">--</b>
+            </div>
+            <div class="indicator">
+              <span>MA20</span>
+              <b id="indMa20">--</b>
+            </div>
+            <div class="indicator">
+              <span>MA50</span>
+              <b id="indMa50">--</b>
+            </div>
+            <div class="indicator">
+              <span>RSI(14)</span>
+              <b id="indRsi">--</b>
+            </div>
+            <div class="indicator">
+              <span>MACD</span>
+              <b id="indMacd">--</b>
+            </div>
+            <div class="indicator">
+              <span>20日波动率</span>
+              <b id="indVol">--</b>
+            </div>
+            <div class="indicator indicator--wide">
+              <span>20日区间</span>
+              <b id="indRange">--</b>
+            </div>
+          </div>
+        </article>
+
+        <article class="card advice-card" id="advice">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">AI BRIEFING · 综合研判</div>
+              <h2 class="card-title">研究建议</h2>
+            </div>
+            <div class="advice-head-meta">
+              <span class="advice-stance" id="adviceStance">--</span>
+              <span class="advice-time" id="adviceTime">--</span>
+            </div>
+          </div>
+          <div class="advice-layout">
+            <div class="advice-main">
+              <p class="advice-recommendation" id="adviceRecommendation">正在生成综合研判建议……</p>
+              <div class="advice-model">
+                <span id="adviceModel">MingGold Quant Ensemble</span>
+                <span>技术 58% · 情报 27% · 预测 15%</span>
+              </div>
+            </div>
+            <div class="advice-lists">
+              <section>
+                <h3>关键观察</h3>
+                <ul id="adviceHighlights"></ul>
+              </section>
+              <section>
+                <h3>风险提示</h3>
+                <ul id="adviceRisks"></ul>
+              </section>
+            </div>
+          </div>
+          <div class="advice-disclaimer">
+            <span>RISK NOTE</span>
+            <p id="adviceDisclaimer">仅供研究学习，不构成投资建议。</p>
+          </div>
+        </article>
+
+        </div>
+
+      <aside class="side-column">
+        <article class="card forecast-card" id="forecast">
+          <div class="forecast-glow" aria-hidden="true"></div>
+          <div class="card-head card-head--tight">
+            <div>
+              <div class="eyebrow">AI FORECAST</div>
+              <h2 class="card-title">未来 15 个交易日</h2>
+            </div>
+            <span class="confidence-pill"><span id="confidenceValue">80%</span> 置信区间</span>
+          </div>
+
+          <div class="forecast-spark-wrap">
+            <svg class="forecast-spark" id="forecastSpark" viewBox="0 0 320 94" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="forecastArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#e6b45c" stop-opacity=".28"></stop>
+                  <stop offset="100%" stop-color="#e6b45c" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <path id="forecastSparkBand" fill="rgba(230,180,92,.075)"></path>
+              <path id="forecastSparkArea" fill="url(#forecastArea)"></path>
+              <path id="forecastSparkLine" fill="none" stroke="#e6b45c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+              <circle id="forecastSparkEnd" r="3.2" fill="#f7d18b" vector-effect="non-scaling-stroke"></circle>
+            </svg>
+            <div class="forecast-spark__baseline">
+<span>今日</span><span>+15D</span>
+</div>
+          </div>
+
+          <div class="forecast-target">
+            <span class="forecast-target__label">路径中枢</span>
+            <strong id="forecastTarget">--</strong>
+            <span class="forecast-target__unit">元 / 克</span>
+            <span class="forecast-target__change" id="forecastChange">--</span>
+          </div>
+          <div class="forecast-date">目标日期 <b id="forecastDate">--</b>
+</div>
+
+          <div class="range-block">
+            <div class="range-head">
+              <span>80% 统计区间</span>
+              <b id="rangeText">--</b>
+            </div>
+            <div class="range-bar">
+              <span class="range-bar__fill" id="rangeFill"></span>
+              <span class="range-bar__base" id="rangeBaseMarker" title="当前价"></span>
+              <span class="range-bar__target" id="rangeTargetMarker" title="预测中枢"></span>
+            </div>
+            <div class="range-ends">
+              <span id="rangeLow">--</span>
+              <span id="rangeHigh">--</span>
+            </div>
+          </div>
+
+          <p class="forecast-summary" id="forecastSummary">预测模型正在等待足够的历史样本……</p>
+          <div class="forecast-foot">
+            <span id="forecastModel">MingGold Quant Ensemble</span>
+            <span id="forecastGenerated">--</span>
+          </div>
+        </article>
+
+        <article class="card factor-card">
+          <div class="card-head card-head--tight">
+            <div>
+              <div class="eyebrow">SIGNAL BREAKDOWN</div>
+              <h2 class="card-title">研判因子</h2>
+            </div>
+            <span class="subtle-label">加权模型</span>
+          </div>
+
+          <div class="factor-list">
+            <div class="factor-row">
+              <div class="factor-row__head">
+                <span><i class="factor-icon factor-icon--tech"></i>趋势与技术</span>
+                <b id="factorTechValue">--</b>
+              </div>
+              <div class="factor-track">
+<span class="factor-zero"></span><span class="factor-bar" id="factorTechBar"></span>
+</div>
+              <small id="factorTechNote">均线 · MACD · 动量</small>
+            </div>
+            <div class="factor-row">
+              <div class="factor-row__head">
+                <span><i class="factor-icon factor-icon--news"></i>资讯情绪</span>
+                <b id="factorNewsValue">--</b>
+              </div>
+              <div class="factor-track">
+<span class="factor-zero"></span><span class="factor-bar" id="factorNewsBar"></span>
+</div>
+              <small id="factorNewsNote">72 小时消息面加权</small>
+            </div>
+            <div class="factor-row">
+              <div class="factor-row__head">
+                <span><i class="factor-icon factor-icon--forecast"></i>AI 预测路径</span>
+                <b id="factorForecastValue">--</b>
+              </div>
+              <div class="factor-track">
+<span class="factor-zero"></span><span class="factor-bar" id="factorForecastBar"></span>
+</div>
+              <small id="factorForecastNote">15 个交易日中枢偏移</small>
+            </div>
+          </div>
+
+          <div class="weight-note">
+            <span>权重分布</span>
+            <div class="weight-chips">
+              <b>技术 58%</b><b>情报 27%</b><b>预测 15%</b>
+            </div>
+          </div>
+        </article>
+
+        <article class="card method-card" id="method">
+          <div class="eyebrow">MODEL CARD</div>
+          <h2 class="card-title">可解释的量化判断</h2>
+          <p>预测端使用动量、均值回归与波动率区间构建集成路径；资讯端使用本地中文词权重模型。每次预测留档，到期验证后按误差归因进行有界自学习。</p>
+          <dl class="method-list">
+            <div>
+<dt>预测周期</dt>
+<dd>15 个交易日</dd>
+</div>
+            <div>
+<dt>区间含义</dt>
+<dd>80% 统计置信带</dd>
+</div>
+            <div>
+<dt>数据落库</dt>
+<dd>MySQL · mingGold</dd>
+</div>
+            <div>
+<dt>采集节奏</dt>
+<dd>每小时 · 每 15 分钟</dd>
+</div>
+            <div>
+<dt>预测留档</dt>
+<dd>每日批次</dd>
+</div>
+            <div>
+<dt>算法升级</dt>
+<dd>验证后每日最多一次</dd>
+</div>
+          </dl>
+          <p class="method-disclaimer" id="methodDisclaimer">仅供研究，不构成投资建议。</p>
+        </article>
+      </aside>
+    </section>
+
+    </section><section class="view" data-view-panel="news" id="view-news" hidden="hidden"><article class="card news-card" id="news">
+          <div class="card-head news-head">
+            <div>
+              <div class="title-row">
+                <h2 class="card-title">金市情报</h2>
+                <span class="live-label"><i></i>LIVE</span>
+              </div>
+              <p class="card-subtitle" id="newsSubtitle">正在聚合影响金价的政策、宏观与市场资讯</p>
+            </div>
+            <div class="news-filters" id="newsFilters" role="group" aria-label="资讯情绪筛选">
+              <button class="is-active" type="button" data-filter="all">全部 <b id="newsCountAll">0</b></button>
+              <button type="button" data-filter="positive">利好 <b id="newsCountPos">0</b></button>
+              <button type="button" data-filter="negative">利空 <b id="newsCountNeg">0</b></button>
+            </div>
+          </div>
+          <div class="news-list" id="newsList"></div>
+          <div class="news-empty" id="newsEmpty" hidden>暂未采集到与黄金相关的有效资讯。</div>
+          <div class="news-foot">
+            <span>来源：东方财富 / 新浪财经。情绪由本地词权重模型推断。</span>
+            <div class="pager" id="newsPager"></div>
+          </div>
+        </article>
+      </section><section class="view" data-view-panel="trace" id="view-trace" hidden="hidden"><article class="card trace-card">
+        <div class="card-head trace-head">
+          <div>
+            <div class="eyebrow">FORECAST LEDGER · 可追溯预测</div>
+            <h2 class="card-title">历史预测与真相对照</h2>
+            <p class="card-subtitle">每日留存一份实盘预测；到期后与实际收盘价逐点对比，定位异常原因。</p>
+          </div>
+          <div class="trace-head-stats">
+            <div>
+<span>留档批次</span><b id="traceRunCount">--</b>
+</div>
+            <div>
+<span>已验证点</span><b id="traceEvalCount">--</b>
+</div>
+            <div>
+<span>区间覆盖</span><b id="traceCoverage">--</b>
+</div>
+            <div>
+<span>方向准确</span><b id="traceDirection">--</b>
+</div>
+          </div>
+        </div>
+
+        <div class="trace-toolbar">
+          <div class="segmented" id="traceTypeTabs" role="group" aria-label="预测类型筛选">
+            <button class="is-active" type="button" data-trace-type="all">全部</button>
+            <button type="button" data-trace-type="live">实盘留档</button>
+            <button type="button" data-trace-type="backtest">历史回测</button>
+          </div>
+          <span class="trace-hint" id="traceHint">首次启用会自动生成 30 个交易日的算法回测批次。</span>
+        </div>
+
+        <div class="table-wrap trace-table-wrap">
+          <table class="trace-table">
+            <thead>
+              <tr>
+                <th>留档日期</th>
+                <th>类型</th>
+                <th>基准价 → 15日目标</th>
+                <th>已验证</th>
+                <th>平均误差</th>
+                <th>区间覆盖</th>
+                <th>方向准确</th>
+              </tr>
+            </thead>
+            <tbody id="traceRows">
+              <tr><td colspan="7" class="table-empty">正在载入预测留档…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="trace-footer">
+          <span id="tracePageInfo">正在载入…</span>
+          <div class="pager" id="tracePager"></div>
+        </div>
+
+        <div class="trace-detail" id="traceDetail" hidden>
+          <div class="trace-detail__head">
+            <div>
+              <span class="eyebrow">BATCH DETAIL</span>
+              <b id="traceDetailTitle">预测批次明细</b>
+            </div>
+            <button class="text-btn" id="traceDetailClose" type="button">收起明细</button>
+          </div>
+          <div class="table-wrap">
+            <table class="trace-table trace-table--detail">
+              <thead>
+                <tr>
+                  <th>目标日</th>
+                  <th>第N日</th>
+                  <th>预测价</th>
+                  <th>80% 区间</th>
+                  <th>实际价</th>
+                  <th>误差</th>
+                  <th>结果</th>
+                  <th>异常原因</th>
+                </tr>
+              </thead>
+              <tbody id="traceDetailRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      </section><section class="view" data-view-panel="simulation" id="view-simulation" hidden>
+  <div class="view-head sim-view-head">
+    <div>
+      <div class="eyebrow">SIMULATION DESK · AI PAPER TRADING</div>
+      <h1 class="view-title">模拟黄金交易</h1>
+      <p class="view-subtitle">可创建多个独立模拟账户。AI 每个交易日根据预测与综合评分调整仓位，但不会为了交易而交易；周期到期自动清算并复盘。</p>
+    </div>
+    <div class="sim-market-status">
+      <span>AU9999 · 最新价</span>
+      <b id="simMarketPrice">--</b>
+      <small id="simMarketDate">--</small>
+      <span class="trace-status is-partial" id="simMarketSignal">等待行情</span>
+    </div>
+  </div>
+
+  <div class="sim-layout">
+    <article class="card sim-users-card">
+      <div class="card-head card-head--tight">
+        <div>
+          <div class="eyebrow">PAPER ACCOUNTS · 账户列表</div>
+          <h2 class="card-title">模拟账户</h2>
+        </div>
+        <span class="subtle-label" id="simUserCount">0 个账户</span>
+      </div>
+      <div class="sim-user-list" id="simUserList">
+        <div class="table-empty">正在载入模拟账户…</div>
+      </div>
+      <div class="pager" id="simUsersPager"></div>
+    </article>
+
+    <aside class="card sim-create-card">
+      <div class="eyebrow">NEW ACCOUNT</div>
+      <h2 class="card-title">创建模拟账户</h2>
+      <form id="simCreateForm" class="sim-form">
+        <label for="simName">用户名称
+          <input id="simName" name="name" type="text" maxlength="64" placeholder="例如：稳健组合 A" required>
+        </label>
+        <label for="simCash">初始金额（元）
+          <input id="simCash" name="initial_cash" type="number" min="1000" max="100000000" step="1000" value="100000" required>
+        </label>
+        <label for="simDays">投资周期（天）
+          <input id="simDays" name="investment_days" type="number" min="1" max="3650" step="1" value="30" required>
+        </label>
+        <button class="gold-btn" id="simCreateBtn" type="submit">创建模拟账户</button>
+      </form>
+      <div class="sim-create-note">
+        <b>AI 交易规则</b>
+        <p>每日 15:10（交易日）根据综合评分、15 日预测和剩余投资天数计算目标仓位。仓位偏离不足阈值时保持不动，临近到期自动降仓，周期结束清算并生成复盘。</p>
+      </div>
+      <div class="sim-strategy" id="simStrategy">正在读取策略参数…</div>
+    </aside>
+  </div>
+
+  <article class="card sim-detail-card" id="simDetailCard" hidden>
+    <div class="card-head sim-detail-head">
+      <div>
+        <div class="eyebrow">ACCOUNT DETAIL</div>
+        <div class="title-row">
+          <h2 class="card-title" id="simDetailName">账户详情</h2>
+          <span class="tag" id="simDetailStatus">--</span>
+        </div>
+        <p class="card-subtitle" id="simDetailPeriod">--</p>
+      </div>
+      <div class="sim-detail-actions">
+        <button class="ghost-btn" id="simRunBtn" type="button">执行今日 AI 决策</button>
+        <button class="gold-btn" id="simCloseBtn" type="button">立即结算</button>
+      </div>
+    </div>
+
+    <div class="sim-summary-grid">
+      <div class="sim-stat">
+<span>总资产</span><b id="simTotalAssets">--</b><small>元</small>
+</div>
+      <div class="sim-stat">
+<span>可用现金</span><b id="simCashValue">--</b><small>元</small>
+</div>
+      <div class="sim-stat">
+<span>黄金持仓</span><b id="simGoldValue">--</b><small>克</small>
+</div>
+      <div class="sim-stat">
+<span>当前仓位</span><b id="simPosition">--</b><small>总资产占比</small>
+</div>
+      <div class="sim-stat">
+<span>账户收益</span><b id="simReturn">--</b><small>相对初始金额</small>
+</div>
+      <div class="sim-stat">
+<span>黄金基准</span><b id="simBenchmark">--</b><small>同期买入持有</small>
+</div>
+      <div class="sim-stat">
+<span>已实现盈亏</span><b id="simRealized">--</b><small>卖出结算</small>
+</div>
+      <div class="sim-stat">
+<span>剩余期限</span><b id="simDaysLeft">--</b><small>自然日</small>
+</div>
+    </div>
+
+    <div class="sim-decision" id="simDecisionBox">
+      <span>最近 AI 决策</span>
+      <p id="simLastDecision">等待首次执行。</p>
+    </div>
+
+    <div class="sim-chart-block">
+      <div class="sim-block-head">
+        <span>资产曲线</span>
+        <small>账户总资产与黄金买入持有基准</small>
+      </div>
+      <div id="simEquityChart" class="sim-equity-chart"></div>
+    </div>
+
+    <div class="sim-detail-grid">
+      <section class="sim-trades-block">
+        <div class="sim-block-head">
+          <span>交易记录</span>
+          <small id="simTradeSummary">--</small>
+        </div>
+        <div class="table-wrap">
+          <table class="trace-table sim-trade-table">
+            <thead>
+              <tr>
+                <th>时间</th>
+                <th>方向</th>
+                <th>成交价</th>
+                <th>克数</th>
+                <th>金额</th>
+                <th>手续费</th>
+                <th>实现盈亏</th>
+                <th>AI 理由</th>
+              </tr>
+            </thead>
+            <tbody id="simTradesBody">
+              <tr><td colspan="8" class="table-empty">暂无交易记录</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pager" id="simTradesPager"></div>
+      </section>
+
+      <section class="sim-report-block">
+        <div class="sim-block-head">
+          <span>周期总结</span>
+          <small>到期自动生成</small>
+        </div>
+        <div id="simReportContent">
+          <div class="sim-report-empty">投资周期到达后，系统会清算持仓并生成收益、回撤、基准对比和算法调参总结。</div>
+        </div>
+      </section>
+    </div>
+    <p class="sim-disclaimer">模拟交易仅用于算法研究与软件演示，不构成任何投资建议。</p>
+  </article>
+</section>
+<section class="view" data-view-panel="algorithm" id="view-algorithm" hidden="hidden"><article class="card algo-card">
+        <div class="card-head card-head--tight">
+          <div>
+            <div class="eyebrow">SELF-LEARNING · 参数中心</div>
+            <h2 class="card-title">算法版本与实时调参</h2>
+          </div>
+          <span class="model-chip" id="algoVersionChip">--</span>
+        </div>
+
+        <div class="algo-stat-grid">
+          <div class="algo-stat">
+            <span>区间覆盖率</span>
+            <b id="algoCoverage">--</b>
+            <small>目标 80%</small>
+          </div>
+          <div class="algo-stat">
+            <span>方向准确率</span>
+            <b id="algoDirection">--</b>
+            <small>涨跌方向命中</small>
+          </div>
+          <div class="algo-stat">
+            <span>平均绝对误差</span>
+            <b id="algoMape">--</b>
+            <small>MAPE</small>
+          </div>
+          <div class="algo-stat">
+            <span>验证样本</span>
+            <b id="algoSamples">--</b>
+            <small>个预测点</small>
+          </div>
+        </div>
+
+        <div class="algo-reason">
+          <div class="algo-reason__head">
+            <span>最近一次参数调整</span>
+            <b id="algoSource">自动学习</b>
+          </div>
+          <p id="algoReason">正在载入算法版本信息…</p>
+          <small id="algoReasonMeta">--</small>
+        </div>
+
+        <div class="algo-profile">
+          <div class="algo-profile__head">
+            <span>异常归因分布</span>
+            <span id="algoProfileHint">全部验证点</span>
+          </div>
+          <div id="algoReasonProfile" class="algo-profile__list"></div>
+        </div>
+
+        <div class="algo-params" id="algoParams"></div>
+        <div class="algo-actions">
+          <span id="algoSaveStatus">参数修改后立即用于下一次预测。</span>
+          <button class="gold-btn" id="algoSaveBtn" type="button">保存参数并重算预测</button>
+        </div>
+
+        <div class="algo-versions">
+          <div class="algo-versions__head">
+            <span>版本留存</span>
+            <span id="algoVersionCount">--</span>
+          </div>
+          <div id="algoVersionList"></div>
+        </div>
+        <p class="algo-note">自动学习每天最多触发一次，且受最小样本数与参数边界约束；手工调整会立即生成新版本并重算当前预测。</p>
+      </article>
+    </section>
+    <section class="view" data-view-panel="ai" id="view-ai" hidden>
+      <div class="view-head ai-view-head">
+        <div>
+          <div class="eyebrow">AI COPILOT · BAIDU QIANFAN</div>
+          <h1 class="view-title">AI 智囊与参数协作</h1>
+          <p class="view-subtitle">接入百度千帆，用自然语言询问行情、预测和策略，也可以让 AI 提出参数调整建议；确认后即时生成新的算法版本。</p>
+        </div>
+        <div class="ai-connection-status" id="aiConnectionStatus">
+          <span class="ai-connection-status__dot"></span>
+          <div>
+            <b id="aiStatusText">未配置</b>
+            <small id="aiStatusDetail">填写千帆 API 参数并保存</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-layout">
+        <article class="card ai-chat-card">
+          <div class="card-head ai-chat-head">
+            <div class="ai-chat-title">
+              <div class="eyebrow">CONVERSATION · 会话</div>
+              <div class="title-row">
+                <h2 class="card-title" id="aiChatTitle">新对话</h2>
+                <span class="tag" id="aiChatModel">百度千帆</span>
+              </div>
+              <p class="card-subtitle" id="aiChatMeta">对话与参数建议保留 30 天</p>
+            </div>
+            <div class="ai-chat-actions">
+              <button class="ghost-btn" id="aiNewChatBtn" type="button">新对话</button>
+              <button class="ghost-btn" id="aiDeleteChatBtn" type="button" disabled>删除会话</button>
+            </div>
+          </div>
+
+          <div class="ai-messages" id="aiMessages">
+            <div class="ai-chat-empty" id="aiChatEmpty">
+              <b>向明金 AI 提问</b>
+              <p>可以询问当前金价、预测依据和模拟交易规则，也可以直接说“把短期动量权重调低一些，并提高波动率尺度”。</p>
+              <div class="ai-suggestion-prompts">
+                <button type="button" data-ai-prompt="解释当前黄金预测和主要风险">解释当前预测</button>
+                <button type="button" data-ai-prompt="查看当前算法参数，并给出适合当前行情的调整建议">审视算法参数</button>
+                <button type="button" data-ai-prompt="为什么模拟账户今天没有交易？">解释空仓原因</button>
+              </div>
+            </div>
+          </div>
+
+          <form class="ai-composer" id="aiChatForm">
+            <textarea id="aiInput" rows="2" maxlength="4000" placeholder="输入问题，Enter 发送，Shift+Enter 换行…" disabled></textarea>
+            <button class="gold-btn" id="aiSendBtn" type="submit" disabled>发送</button>
+          </form>
+          <div class="ai-chat-foot">
+            <span>AI 输出仅供研究参考；涉及参数调整需人工确认后才会生效。</span>
+            <span id="aiChatFootMeta">30 天会话留存</span>
+          </div>
+        </article>
+
+        <aside class="ai-side">
+          <article class="card ai-settings-card">
+            <div class="card-head card-head--tight">
+              <div>
+                <div class="eyebrow">CONNECTION · 接入设置</div>
+                <h2 class="card-title">百度千帆</h2>
+              </div>
+              <span class="model-chip">QIANFAN</span>
+            </div>
+            <form id="aiSettingsForm" class="ai-settings-form">
+              <label for="aiAuthMode">鉴权方式
+                <select id="aiAuthMode">
+                  <option value="token_plan">Token Plan 个人版（专属 Key）</option>
+                  <option value="api_key">标准 API Key（千帆 v2）</option>
+                  <option value="ak_sk">AK / SK（传统模式）</option>
+                </select>
+              </label>
+              <label for="aiBaseUrl">API 地址
+                <input id="aiBaseUrl" type="text" placeholder="https://qianfan.baidubce.com/v2" autocomplete="off">
+              </label>
+              <label for="aiModel">模型 / 端点
+                <input id="aiModel" type="text" placeholder="qianfan-code-latest" autocomplete="off" list="aiModelOptions">
+                <datalist id="aiModelOptions">
+                  <option value="qianfan-code-latest"></option>
+                  <option value="deepseek-v4.1-flash-1017"></option>
+                  <option value="ernie-5.5-flash-preview"></option>
+                  <option value="ernie-light-dt-1.0"></option>
+                  <option value="glm-5.3"></option>
+                  <option value="glm-5.3-flash"></option>
+                </datalist>
+              </label>
+              <label for="aiApiKey">API Key
+                <input id="aiApiKey" type="password" placeholder="尚未保存" autocomplete="new-password">
+              </label>
+              <label for="aiSecretKey" id="aiSecretLabel" hidden>Secret Key
+                <input id="aiSecretKey" type="password" placeholder="尚未保存" autocomplete="new-password">
+              </label>
+              <label for="aiTemperature">Temperature
+                <input id="aiTemperature" type="number" min="0" max="1" step="0.05" value="0.3">
+              </label>
+              <div class="ai-secret-hint">Token Plan 个人版 Key 只能调用专属地址：<code>https://qianfan.baidubce.com/v2/tokenplan/personal</code>；模型建议使用 <code>qianfan-code-latest</code> 或订阅页展示的参数。密钥只保存在本机数据库，接口不会回显明文；留空表示保留已保存的值。</div>
+              <div class="ai-settings-actions">
+                <button class="gold-btn" id="aiSaveSettingsBtn" type="submit">保存配置</button>
+                <button class="ghost-btn" id="aiTestBtn" type="button">测试连通</button>
+              </div>
+              <p class="ai-test-result" id="aiTestResult">尚未测试连接。</p>
+            </form>
+          </article>
+
+          <article class="card ai-history-card">
+            <div class="card-head card-head--tight">
+              <div>
+                <div class="eyebrow">HISTORY · 最近会话</div>
+                <h2 class="card-title">对话归档</h2>
+              </div>
+              <span class="subtle-label" id="aiConversationCount">0 个</span>
+            </div>
+            <div class="ai-history-list" id="aiConversationList">
+              <div class="table-empty">暂无会话</div>
+            </div>
+            <div class="pager" id="aiConversationPager"></div>
+            <p class="ai-history-note">会话与消息保留最近 30 天，升级软件后可继续读取本地数据库中的对话。</p>
+          </article>
+        </aside>
+      </div>
+    </section>
+
+    <section class="view" data-view-panel="logs" id="view-logs" hidden>
+      <div class="view-head log-view-head">
+        <div>
+          <div class="eyebrow">ACTIVITY &amp; DIAGNOSTICS · 运行留痕</div>
+          <h1 class="view-title">使用日志与错误档案</h1>
+          <p class="view-subtitle">按时间记录软件自动与手动执行的操作；抓取失败、接口异常、程序 Bug 单独归档并合并计数，可筛选查看、导出，便于后续升级优化。</p>
+        </div>
+        <div class="log-head-stats">
+          <div><span>今日操作</span><b id="logOpToday">--</b></div>
+          <div><span>24h 失败</span><b id="logFail24h">--</b></div>
+          <div><span>未处理错误</span><b id="logOpenErrors">--</b></div>
+          <div><span>累计错误</span><b id="logErrorTotal">--</b></div>
+        </div>
+      </div>
+
+      <article class="card log-card">
+        <div class="log-topbar">
+          <div class="segmented log-tabs" id="logTabs" role="group" aria-label="日志类型">
+            <button class="is-active" type="button" data-log-tab="operations">使用日志</button>
+            <button type="button" data-log-tab="errors">错误记录</button>
+          </div>
+          <div class="log-export">
+            <span>导出当前筛选</span>
+            <button class="ghost-btn" type="button" data-log-export="csv">CSV</button>
+            <button class="ghost-btn" type="button" data-log-export="json">JSON</button>
+            <button class="ghost-btn" type="button" data-log-export="md">Markdown</button>
+          </div>
+        </div>
+
+        <div class="log-toolbar">
+          <label class="log-field">时间范围
+            <select id="logDays">
+              <option value="1">最近 24 小时</option>
+              <option value="7" selected>最近 7 天</option>
+              <option value="30">最近 30 天</option>
+              <option value="90">最近 90 天</option>
+              <option value="all">全部</option>
+            </select>
+          </label>
+          <label class="log-field">类别<select id="logCategory"></select></label>
+          <label class="log-field" id="logLevelField" hidden>级别<select id="logLevel"></select></label>
+          <label class="log-field">状态<select id="logStatus"></select></label>
+          <label class="log-field log-field--keyword">关键字<input id="logKeyword" type="search" placeholder="操作、来源、错误摘要" autocomplete="off"></label>
+          <button class="ghost-btn log-apply" id="logApplyBtn" type="button">查询</button>
+          <button class="ghost-btn log-refresh" id="logRefreshBtn" type="button">刷新</button>
+        </div>
+        <p class="log-hint" id="logHint">正在载入日志统计…</p>
+
+        <div class="table-wrap trace-table-wrap log-table-wrap">
+          <table class="trace-table log-table">
+            <thead id="logTableHead"></thead>
+            <tbody id="logRows">
+              <tr><td colspan="7" class="table-empty">正在载入日志…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="trace-footer">
+          <span id="logPageInfo">正在载入…</span>
+          <div class="pager" id="logPager"></div>
+        </div>
+
+        <div class="trace-detail log-detail" id="logErrorDetail" hidden>
+          <div class="trace-detail__head">
+            <div>
+              <span class="eyebrow">ERROR DETAIL · 错误详情</span>
+              <b id="logDetailTitle">错误详情</b>
+            </div>
+            <button class="text-btn" id="logDetailClose" type="button">收起详情</button>
+          </div>
+          <div class="log-detail-meta" id="logDetailMeta"></div>
+          <div class="log-detail-block">
+            <h3>错误摘要</h3>
+            <p id="logDetailMessage">--</p>
+          </div>
+          <div class="log-detail-block" id="logDetailTraceBlock" hidden>
+            <h3>异常堆栈</h3>
+            <pre id="logDetailTrace"></pre>
+          </div>
+          <div class="log-detail-block" id="logDetailContextBlock" hidden>
+            <h3>运行上下文</h3>
+            <pre id="logDetailContext"></pre>
+          </div>
+          <div class="log-detail-actions">
+            <div class="log-detail-buttons">
+              <button class="ghost-btn" type="button" data-error-status="fixed">标记已修复</button>
+              <button class="ghost-btn" type="button" data-error-status="ignored">忽略此错误</button>
+              <button class="ghost-btn" type="button" data-error-status="open">重新打开</button>
+            </div>
+            <div class="log-detail-note">
+              <input id="logDetailNote" type="text" maxlength="500" placeholder="修复说明 / 备注，例如：v1.5.0 已修复接口重试" autocomplete="off">
+              <button class="gold-btn" id="logNoteSaveBtn" type="button">保存备注</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="page-footer">
+      <div class="footer-brand">
+        <span class="brand__mark brand__mark--small" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M8.5 15.2 15.6 8.5h8.8l7.1 6.7-4 16H12.5l-4-16Z" stroke="currentColor" stroke-width="1.4"></path>
+            <path d="m8.5 15.2 7.3 4.1 4.2-10.8 4.2 10.8 7.3-4.1" stroke="currentColor" stroke-width="1.1" opacity=".75"></path>
+          </svg>
+        </span>
+        <div>
+          <b>明金 MingGold</b>
+          <span>黄金波动智能监测终端</span>
+        </div>
+      </div>
+      <p class="footer-disclaimer" id="footerDisclaimer">本系统输出仅供研究学习，不构成任何投资建议。市场有风险，决策需谨慎。</p>
+      <div class="footer-status">
+        <span class="live-dot"></span>
+        <span id="footerStatus">连接中</span>
+        <span class="footer-sep">·</span>
+        <span id="footerUpdated">--</span>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="/assets/vendor/echarts.min.js"></script>
+  <script src="/assets/js/app.js?v=1.10.0"></script>
+</body>
+</html>
